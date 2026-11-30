@@ -1,12 +1,16 @@
-func Unfoldr1ArrayImpl(isNothing func(interface{}) bool, fromJust func(interface{}) interface{}, fst func(interface{}) interface{}, snd func(interface{}) interface{}, f func(interface{}) interface{}, b interface{}) []interface{} {
-	var result []interface{}
+import "gopurs/output/gopurs_runtime"
+
+func Unfoldr1ArrayImpl(isNothing gopurs_runtime.Value, fromJust gopurs_runtime.Value, fst gopurs_runtime.Value, snd gopurs_runtime.Value, f gopurs_runtime.Value, b gopurs_runtime.Value) gopurs_runtime.Value {
+	var result []gopurs_runtime.Value
 	value := b
 	for {
-		tuple := f(value)
-		result = append(result, fst(tuple))
-		maybe := snd(tuple)
-		if isNothing(maybe) { break }
-		value = fromJust(maybe)
+		tuple := gopurs_runtime.Apply(f, value)
+		result = append(result, gopurs_runtime.Apply(fst, tuple))
+		maybe := gopurs_runtime.Apply(snd, tuple)
+		if gopurs_runtime.Apply(isNothing, maybe).IntVal != 0 {
+			break
+		}
+		value = gopurs_runtime.Apply(fromJust, maybe)
 	}
-	return result
+	return gopurs_runtime.Array(result)
 }
