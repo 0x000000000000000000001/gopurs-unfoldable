@@ -1,1 +1,37 @@
-spago.go.yaml
+package:
+  name: unfoldable
+  dependencies:
+    - foldable-traversable
+    - maybe
+    - partial
+    - prelude
+    - tuples
+
+  test:
+    main: Test.Main
+    dependencies:
+      - assert
+      - console
+      - effect
+      - refs
+
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    assert:
+      path: "../gopurs-assert"
+    console:
+      path: "../gopurs-console"
+    effect:
+      path: "../gopurs-effect"
+    foldable-traversable:
+      path: "../gopurs-foldable-traversable"
+    partial:
+      path: "../gopurs-partial"
+    prelude:
+      path: "../gopurs-prelude"
+    refs:
+      path: "../gopurs-refs"
+    unsafe-coerce:
+      path: "../gopurs-unsafe-coerce"

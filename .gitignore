@@ -1,6 +1,7 @@
-.DS_Store
-.spago
-output
-output.bak
-.psc-ide-port
+output/
+.spago/
+.build/
+.cache/
 .purmeta/
+spago.lock
+.DS_Store

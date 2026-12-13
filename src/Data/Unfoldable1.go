@@ -1,16 +1,22 @@
-import "gopurs/output/gopurs_runtime"
+package unfoldable1
 
-func Unfoldr1ArrayImpl(isNothing gopurs_runtime.Value, fromJust gopurs_runtime.Value, fst gopurs_runtime.Value, snd gopurs_runtime.Value, f gopurs_runtime.Value, b gopurs_runtime.Value) gopurs_runtime.Value {
-	var result []gopurs_runtime.Value
+func Unfoldr1ArrayImpl[A, B, M, T any](
+	isNothing func(M) bool,
+	fromJust func(M) B,
+	fst func(T) A,
+	snd func(T) M,
+	f func(B) T,
+	b B,
+) []A {
+	var result []A
 	value := b
 	for {
-		tuple := gopurs_runtime.Apply(f, value)
-		result = append(result, gopurs_runtime.Apply(fst, tuple))
-		maybe := gopurs_runtime.Apply(snd, tuple)
-		if gopurs_runtime.Apply(isNothing, maybe).IntVal != 0 {
-			break
+		tuple := f(value)
+		result = append(result, fst(tuple))
+		maybe := snd(tuple)
+		if isNothing(maybe) {
+			return result
 		}
-		value = gopurs_runtime.Apply(fromJust, maybe)
+		value = fromJust(maybe)
 	}
-	return gopurs_runtime.Array(result)
 }
